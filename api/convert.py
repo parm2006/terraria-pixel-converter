@@ -186,7 +186,7 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(encoded)
 
-    def _send_static(self, filename: str, content_type: str) -> None:
+    def _send_static(self, filename: str, content_type: str, head_only: bool = False) -> None:
         path = STATIC_DIR / filename
         if not path.is_file():
             self._send_json(404, {"error": "Not found"})
@@ -205,24 +205,23 @@ class handler(BaseHTTPRequestHandler):
             "frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'",
         )
         self.end_headers()
-        self.wfile.write(content)
+        if not head_only:
+            self.wfile.write(content)
 
-    def do_OPTIONS(self) -> None:
-        self._send_json(204, {})
-
-    def do_GET(self) -> None:
+    def _serve_route(self, head_only: bool = False) -> None:
         path = urlparse(self.path).path
-        if path in {"/", "/index.html"}:
-            self._send_static("index.html", "text/html; charset=utf-8")
-            return
-        if path == "/styles.css":
-            self._send_static("styles.css", "text/css; charset=utf-8")
-            return
-        if path == "/app.js":
-            self._send_static("app.js", "text/javascript; charset=utf-8")
-            return
-        if path == "/loading.gif":
-            self._send_static("loading.gif", "image/gif")
+        static_routes = {
+            "/": ("index.html", "text/html; charset=utf-8"),
+            "/index.html": ("index.html", "text/html; charset=utf-8"),
+            "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+            "/loading.gif": ("loading.gif", "image/gif"),
+            "/robots.txt": ("robots.txt", "text/plain; charset=utf-8"),
+            "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8"),
+        }
+        if path in static_routes:
+            filename, content_type = static_routes[path]
+            self._send_static(filename, content_type, head_only=head_only)
             return
         if path != "/api/convert":
             self._send_json(404, {"error": "Not found"})
@@ -235,6 +234,15 @@ class handler(BaseHTTPRequestHandler):
                 "materials": len(BLOCKS) + len(WALLS),
             },
         )
+
+    def do_OPTIONS(self) -> None:
+        self._send_json(204, {})
+
+    def do_HEAD(self) -> None:
+        self._serve_route(head_only=True)
+
+    def do_GET(self) -> None:
+        self._serve_route(head_only=False)
 
     def do_POST(self) -> None:
         try:
