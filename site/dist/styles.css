@@ -74,6 +74,15 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .52; }
 }
 
 .brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 3px;
+  image-rendering: pixelated;
+  box-shadow: 4px 4px 0 #263b25;
+  display: block;
+  flex: 0 0 auto;
+}
 .brand-mark {
   display: grid;
   width: 42px;

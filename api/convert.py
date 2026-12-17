@@ -216,6 +216,12 @@ class handler(BaseHTTPRequestHandler):
             "/styles.css": ("styles.css", "text/css; charset=utf-8"),
             "/app.js": ("app.js", "text/javascript; charset=utf-8"),
             "/loading.gif": ("loading.gif", "image/gif"),
+            "/favicon.ico": ("favicon.ico", "image/x-icon"),
+            "/favicon.svg": ("favicon.svg", "image/svg+xml"),
+            "/favicon-48x48.png": ("favicon-48x48.png", "image/png"),
+            "/favicon-192x192.png": ("favicon-192x192.png", "image/png"),
+            "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+            "/og-image.png": ("og-image.png", "image/png"),
             "/robots.txt": ("robots.txt", "text/plain; charset=utf-8"),
             "/sitemap.xml": ("sitemap.xml", "application/xml; charset=utf-8"),
         }

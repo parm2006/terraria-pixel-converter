@@ -10,58 +10,75 @@
     />
     <meta name="theme-color" content="#182619" />
     <link rel="canonical" href="https://terraria-pixel-art-converter.vercel.app/" />
-    <title>Terraria Pixel Art Converter — Block &amp; Wall Build Mapper</title>
+    <title>Terraria Pixel Art Maker — Block &amp; Wall Converter</title>
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Terraria Pixel Art Converter" />
+    <meta property="og:site_name" content="Terraria Pixel Art Maker" />
     <meta property="og:url" content="https://terraria-pixel-art-converter.vercel.app/" />
-    <meta property="og:title" content="Terraria Pixel Art Converter — Block &amp; Wall Build Mapper" />
+    <meta property="og:title" content="Terraria Pixel Art Maker — Block &amp; Wall Converter" />
     <meta
       property="og:description"
       content="Turn pixel art into a Terraria block and wall material plan with automatic grid detection, CIE Lab color matching, and TEdit export."
     />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Terraria Pixel Art Converter — Block &amp; Wall Build Mapper" />
+    <meta property="og:image" content="https://terraria-pixel-art-converter.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Terraria Pixel Art Maker logo and pixel-to-block converter" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Terraria Pixel Art Maker — Block &amp; Wall Converter" />
     <meta
       name="twitter:description"
       content="Turn pixel art into a Terraria block and wall material plan with automatic grid detection, CIE Lab color matching, and TEdit export."
     />
+    <meta name="twitter:image" content="https://terraria-pixel-art-converter.vercel.app/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Terraria Pixel Art Converter",
-        "alternateName": "Terraria Build Mapper",
-        "url": "https://terraria-pixel-art-converter.vercel.app/",
-        "applicationCategory": "DesignApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Turn pixel art into a Terraria block and wall material plan with automatic grid detection, CIE Lab color matching, and TEdit export.",
-        "author": {
-          "@type": "Person",
-          "name": "Parth Mohnot",
-          "url": "https://parthmohnot.dev/"
-        },
-        "codeRepository": "https://github.com/parm2006/terraria-pixel-converter"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://terraria-pixel-art-converter.vercel.app/#website",
+            "name": "Terraria Pixel Art Maker",
+            "alternateName": ["Terraria Pixel Art Converter", "Terraria Build Mapper"],
+            "url": "https://terraria-pixel-art-converter.vercel.app/"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Terraria Pixel Art Maker",
+            "alternateName": ["Terraria Pixel Art Converter", "Terraria Build Mapper"],
+            "url": "https://terraria-pixel-art-converter.vercel.app/",
+            "image": "https://terraria-pixel-art-converter.vercel.app/og-image.png",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Web",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "Turn pixel art into a Terraria block and wall material plan with automatic grid detection, CIE Lab color matching, and TEdit export.",
+            "author": {
+              "@type": "Person",
+              "name": "Parth Mohnot",
+              "url": "https://parthmohnot.dev/"
+            },
+            "codeRepository": "https://github.com/parm2006/terraria-pixel-converter"
+          }
+        ]
       }
     </script>
     <link rel="stylesheet" href="./styles.css" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23182619'/%3E%3Cpath d='M7 6h18v5H7zm4 5h10v5H11zm3 5h4v10h-4z' fill='%23d8ae55'/%3E%3Cpath d='M6 25h20v3H6z' fill='%235f8d45'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   </head>
   <body>
     <a class="skip-link" href="#converter">Skip to converter</a>
     <header class="topbar">
-      <div class="brand" aria-label="Terraria Build Mapper">
-        <span class="brand-mark" aria-hidden="true">T</span>
+      <div class="brand" aria-label="Terraria Pixel Art Maker">
+        <img class="brand-mark-img" src="/favicon.svg" width="42" height="42" alt="" aria-hidden="true" />
         <span>
-          <strong>Terraria Build Mapper</strong>
+          <strong>Terraria Pixel Art Maker</strong>
           <small>Pixel art to material plan</small>
         </span>
       </div>
