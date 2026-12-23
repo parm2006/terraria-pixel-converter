@@ -208,6 +208,32 @@
           <button class="button button-secondary" id="downloadTedit" type="button" disabled>Download for TEdit (1 tile/pixel)</button>
           <button class="button button-secondary" id="downloadCsv" type="button" disabled>Download materials CSV</button>
         </div>
+
+        <section class="post-feedback" id="postFeedback" aria-labelledby="postFeedbackTitle" hidden>
+          <div class="post-feedback-head">
+            <div>
+              <span class="eyebrow">ANONYMOUS FEEDBACK</span>
+              <h3 id="postFeedbackTitle">How did your build turn out?</h3>
+            </div>
+            <button class="dialog-close" id="dismissPostFeedback" type="button" aria-label="Dismiss feedback prompt">×</button>
+          </div>
+          <form id="postFeedbackForm" class="feedback-form" data-feedback-form>
+            <div class="star-row" role="radiogroup" aria-label="Star rating">
+              <button type="button" class="star-btn" data-star="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-star="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-star="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-star="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-star="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+              <span class="star-label" data-star-label>Tap a star (optional)</span>
+            </div>
+            <label class="sr-only" for="postComment">Anonymous feedback</label>
+            <textarea id="postComment" class="feedback-input" rows="2" maxlength="1000" placeholder="Anything that worked well or could be better? (optional, 100% anonymous)"></textarea>
+            <div class="post-feedback-actions">
+              <button class="button button-primary" type="submit">Send anonymous feedback</button>
+              <p class="feedback-status" role="status"></p>
+            </div>
+          </form>
+        </section>
       </section>
 
       <aside class="panel materials-panel" aria-labelledby="materialsTitle">
@@ -249,13 +275,21 @@
 
     <dialog id="feedbackDialog">
       <article>
-        <header><h2>Help improve the maker</h2><button class="dialog-close" aria-label="Close feedback">×</button></header>
-        <form id="feedbackForm">
-          <p>Only the site owner can read your feedback. Please leave out personal details.</p>
-          <label for="comment">What could work better?</label>
-          <textarea id="comment" rows="5" maxlength="1000" required placeholder="Up to 1,000 characters"></textarea>
-          <button class="button button-primary">Send privately</button>
-          <p role="status"></p>
+        <header><h2>Help improve the maker</h2><button class="dialog-close" type="button" aria-label="Close feedback">×</button></header>
+        <form id="feedbackForm" class="feedback-form" data-feedback-form>
+          <p>100% anonymous — only the site owner can read your feedback. Please leave out personal details.</p>
+          <div class="star-row" role="radiogroup" aria-label="Star rating">
+            <button type="button" class="star-btn" data-star="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-star="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-star="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-star="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-star="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+            <span class="star-label" data-star-label>Tap a star (optional)</span>
+          </div>
+          <label for="comment">What could work better? (optional if you picked a rating)</label>
+          <textarea id="comment" class="feedback-input" rows="4" maxlength="1000" placeholder="Up to 1,000 characters"></textarea>
+          <button class="button button-primary" type="submit">Send privately</button>
+          <p class="feedback-status" role="status"></p>
         </form>
       </article>
     </dialog>
@@ -265,7 +299,7 @@
         <header><h2>Privacy policy</h2><button class="dialog-close" type="button" aria-label="Close privacy policy">×</button></header>
         <p><strong>Your artwork is processed only to complete your conversion.</strong> When you select Convert, the image is sent securely to this app’s conversion service, processed in memory, and returned to your browser.</p>
         <p>This app does not intentionally retain, sell, train on, or share uploaded images. It does not require an account and does not use advertising or tracking cookies. Conversion results remain in your browser unless you download them.</p>
-        <p>We count visits using a keyed IP hash that expires after ten minutes. Successful conversions are counted using random request IDs kept for one day. These counters contain no artwork or filenames. Upstash stores totals and the latest 500 encrypted private comments. A separate ten-minute IP hash limits spam. Optional first-party cookies support security and traffic exclusions.</p>
+        <p>We count page loads and successful conversions as anonymous daily totals with no IP addresses, user IDs, artwork, or filenames stored. Optional anonymous star ratings and feedback are encrypted before storage in Upstash (keeping the latest 500 entries). Optional first-party cookies support site-owner access and excluding the owner’s own browsers from counts.</p>
         <p>Vercel hosts the website and conversion function and may process ordinary connection information such as an IP address, request metadata, and browser details to deliver and protect the service. Do not upload sensitive or confidential images.</p>
       </article>
     </dialog>

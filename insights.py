@@ -1,47 +1,40 @@
-"""Private counters and feedback. Only scalar metadata enters this module."""
+"""Private counters and anonymous feedback. No visitor IPs or image metadata enter this module."""
 import json
 import os
 import re
-import uuid
 from datetime import datetime, timedelta, timezone
 
 from cryptography.fernet import Fernet, MultiFernet
 
 import owner_auth
-from insights_store import command, fingerprint, redis_url
+from insights_store import command, redis_url
 
 
-# Reserve and increment together, even across concurrent function instances.
+# Increment daily UTC counter and all-time total atomically.
 COUNT = """
-if redis.call('SET', KEYS[1], '1', 'EX', ARGV[1], 'NX') then
-    redis.call('HINCRBY', KEYS[2], ARGV[2], 1)
-    redis.call('HINCRBY', KEYS[2], 'total', 1)
-end
+redis.call('HINCRBY', KEYS[1], ARGV[1], 1)
+redis.call('HINCRBY', KEYS[1], 'total', 1)
 return 1
 """
 FEEDBACK = """
-if not redis.call('SET', KEYS[1], '1', 'EX', 600, 'NX') then return 0 end
-redis.call('LPUSH', KEYS[2], ARGV[1])
-redis.call('LTRIM', KEYS[2], 0, 499)
+redis.call('LPUSH', KEYS[1], ARGV[1])
+redis.call('LTRIM', KEYS[1], 0, 499)
 return 1
 """
 
 
-def count(metric, identity, ttl):
+def count(metric):
     day = datetime.now(timezone.utc).date().isoformat()
-    command("EVAL", COUNT, 2, f"art:{metric}:{identity}", f"art:{metric}", ttl, day)
+    command("EVAL", COUNT, 1, f"art:{metric}", day)
 
 
 def converted(request):
-    event_id = request.headers.get("Idempotency-Key", "")
     if not redis_url():
         return
-    identity = (event_id.lower() if re.fullmatch(r"[0-9a-fA-F-]{36}", event_id)
-                else uuid.uuid4().hex)
     for _ in range(2):
         try:
             if not owner_auth.excluded(request):
-                count("images", identity, 86400)
+                count("images")
             return
         except Exception:
             # Never turn a successful conversion into an error on a storage outage.
@@ -55,8 +48,9 @@ def feedback_cipher():
 
 def dashboard():
     today = datetime.now(timezone.utc).date()
-    fields = ["total"] + [(today - timedelta(days=i)).isoformat() for i in range(30)]
-    result = {}
+    days = [(today - timedelta(days=i)).isoformat() for i in range(30)]
+    fields = ["total"] + days
+    result = {"today": today.isoformat(), "days": days}
     for metric in ("visits", "images"):
         values = command("HMGET", "art:" + metric, *fields)
         result[metric] = dict(zip(fields, map(lambda n: int(n or 0), values)))
@@ -86,18 +80,30 @@ def handle(request, action):
             return owner_auth.private_action(request, action, dashboard)
         if action == "visit":
             if not owner_auth.excluded(request):
-                count("visits", fingerprint(request, action), 600)
+                count("visits")
             return 200, {}
         if action != "feedback":
             return 404, {}
-        comment = data.get("comment")
-        if (not isinstance(comment, str) or not comment.strip() or len(comment) > 1000
-                or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]", comment)):
+        raw_rating = data.get("rating")
+        rating = None
+        if raw_rating is not None:
+            if isinstance(raw_rating, bool) or not isinstance(raw_rating, int) or not 1 <= raw_rating <= 5:
+                return 400, {}
+            rating = raw_rating
+        raw_comment = data.get("comment", "")
+        if raw_comment is None:
+            raw_comment = ""
+        if (not isinstance(raw_comment, str) or len(raw_comment) > 1000
+                or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]", raw_comment)):
             return 400, {}
-        content = {"date": datetime.now(timezone.utc).isoformat(), "text": comment.strip()}
+        comment = raw_comment.strip()
+        if rating is None and not comment:
+            return 400, {}
+        content = {"date": datetime.now(timezone.utc).isoformat(), "text": comment}
+        if rating is not None:
+            content["rating"] = rating
         row = feedback_cipher().encrypt(json.dumps(content, ensure_ascii=False).encode()).decode()
-        accepted = command("EVAL", FEEDBACK, 2, "art:limit:" + fingerprint(request, action),
-                           "art:inbox", row)
-        return (200 if accepted else 429), {}
+        command("EVAL", FEEDBACK, 1, "art:inbox", row)
+        return 200, {}
     except Exception:
         return 503, {}

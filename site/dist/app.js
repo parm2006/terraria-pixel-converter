@@ -431,6 +431,7 @@ async function convertImage() {
     elements.materialSearch.value = "";
     renderPreview();
     renderMaterials();
+    revealPostFeedback();
     announce(`Conversion complete. Grid ${payload.grid.width} by ${payload.grid.height}, ${payload.materials.length} material types.`);
   } catch (error) {
     showError(error.message || "Conversion failed. Please try again.");
@@ -556,32 +557,85 @@ function insights(action, body = {}, headers = {}) {
   });
 }
 
-$("#feedbackForm").onsubmit = async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
+const STAR_LABELS = ["", "1/5 · Needs work", "2/5 · Fair", "3/5 · Good", "4/5 · Great", "5/5 · Awesome"];
+const postFeedbackState = { dismissed: false, submitted: false };
+
+function revealPostFeedback() {
+  const card = $("#postFeedback");
+  if (!card || postFeedbackState.dismissed || postFeedbackState.submitted) return;
+  card.hidden = false;
+}
+
+$("#dismissPostFeedback")?.addEventListener("click", () => {
+  postFeedbackState.dismissed = true;
+  const card = $("#postFeedback");
+  if (card) card.hidden = true;
+});
+
+function setupFeedbackForm(form) {
+  if (!form) return;
+  const stars = [...form.querySelectorAll(".star-btn")];
+  const starLabel = form.querySelector("[data-star-label]");
+  const textarea = form.querySelector("textarea");
   const status = form.querySelector("[role=status]");
-  const button = form.querySelector("button");
-  const comment = $("#comment").value.trim();
-  if (!comment) {
-    status.textContent = "Please write a comment first.";
-    return;
-  }
-  button.disabled = true;
-  status.textContent = "Sending…";
-  try {
-    const response = await insights("feedback", { comment });
-    if (response.status === 429) {
-      status.textContent = "Please wait ten minutes between comments.";
+  const submitButton = form.querySelector('button[type="submit"]');
+  let rating = 0;
+
+  const paintStars = (hoverValue = 0) => {
+    const shown = hoverValue || rating;
+    stars.forEach((btn) => {
+      const value = Number(btn.dataset.star);
+      btn.classList.toggle("is-active", value <= rating);
+      btn.classList.toggle("is-hovered", hoverValue > 0 && value <= hoverValue);
+      btn.setAttribute("aria-checked", String(value === rating));
+    });
+    if (starLabel) {
+      starLabel.textContent = shown ? STAR_LABELS[shown] : "Tap a star (optional)";
+    }
+  };
+
+  stars.forEach((btn) => {
+    const value = Number(btn.dataset.star);
+    btn.addEventListener("mouseenter", () => paintStars(value));
+    btn.addEventListener("mouseleave", () => paintStars(0));
+    btn.addEventListener("click", () => {
+      rating = rating === value ? 0 : value;
+      paintStars(0);
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const comment = (textarea?.value || "").trim();
+    if (!rating && !comment) {
+      status.textContent = "Pick a star rating or write a quick comment first.";
       return;
     }
-    if (!response.ok) throw new Error();
-    form.reset();
-    status.textContent = "Thanks! Your comment was sent privately.";
-  } catch {
-    status.textContent = "Couldn’t confirm delivery. Please try again later.";
-  } finally {
-    button.disabled = false;
-  }
-};
+    submitButton.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const payload = {};
+      if (rating) payload.rating = rating;
+      if (comment) payload.comment = comment;
+      const response = await insights("feedback", payload);
+      if (!response.ok) throw new Error();
+      rating = 0;
+      form.reset();
+      paintStars(0);
+      status.textContent = "Thanks! Your anonymous feedback was sent.";
+      if (form.id === "postFeedbackForm") {
+        postFeedbackState.submitted = true;
+      }
+    } catch {
+      status.textContent = "Couldn’t confirm delivery. Please try again later.";
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  paintStars(0);
+}
+
+document.querySelectorAll("[data-feedback-form]").forEach(setupFeedbackForm);
 
 insights("visit").catch(() => {});

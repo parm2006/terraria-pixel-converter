@@ -10,7 +10,7 @@ from urllib.parse import urlencode, urlsplit
 
 import requests
 
-from insights_store import command, fingerprint, secret
+from insights_store import command, secret
 
 OWNER_ID = 150487691  # Numeric owner of parm2006/terraria-pixel-converter
 ORIGIN = "https://terraria-pixel-art-converter.vercel.app"
@@ -60,7 +60,7 @@ def begin(request):
     client = os.environ["OWNER_GITHUB_CLIENT_ID"]
     if not client or not os.environ["OWNER_GITHUB_CLIENT_SECRET"]:
         raise ValueError
-    if command("EVAL", LIMIT, 1, "art:auth-limit:" + fingerprint(request, "login")) > 10:
+    if command("EVAL", LIMIT, 1, "art:auth-limit") > 30:
         return 429, {}
     nonce = secrets.token_hex(32)
     state = secrets.token_hex(32)

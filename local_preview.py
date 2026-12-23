@@ -104,22 +104,14 @@ class MemoryRedis:
                 script = str(args[0])
                 if "HINCRBY" in script:
                     # insights.COUNT
-                    lock_key, hash_key = str(args[2]), str(args[3])
-                    ttl, day = float(args[4]), str(args[5])
-                    self._prune(lock_key)
-                    if lock_key not in self._strings:
-                        self._strings[lock_key] = ("1", time.monotonic() + ttl)
-                        table = self._hashes.setdefault(hash_key, {})
-                        table[day] = table.get(day, 0) + 1
-                        table["total"] = table.get("total", 0) + 1
+                    hash_key, day = str(args[2]), str(args[3])
+                    table = self._hashes.setdefault(hash_key, {})
+                    table[day] = table.get(day, 0) + 1
+                    table["total"] = table.get("total", 0) + 1
                     return 1
                 if "LPUSH" in script:
                     # insights.FEEDBACK
-                    lock_key, list_key, row = str(args[2]), str(args[3]), str(args[4])
-                    self._prune(lock_key)
-                    if lock_key in self._strings:
-                        return 0
-                    self._strings[lock_key] = ("1", time.monotonic() + 600)
+                    list_key, row = str(args[2]), str(args[3])
                     items = self._lists.setdefault(list_key, [])
                     items.insert(0, row)
                     del items[500:]
@@ -139,15 +131,25 @@ class MemoryRedis:
 
     def seed(self, fernet_key: str) -> None:
         today = datetime.now(timezone.utc).date()
-        yesterday = (today - timedelta(days=1)).isoformat()
-        self._hashes["art:visits"] = {today.isoformat(): 4, yesterday: 11, "total": 42}
-        self._hashes["art:images"] = {today.isoformat(): 2, yesterday: 6, "total": 19}
+        d1 = (today - timedelta(days=1)).isoformat()
+        d2 = (today - timedelta(days=2)).isoformat()
+        d4 = (today - timedelta(days=4)).isoformat()
+        self._hashes["art:visits"] = {today.isoformat(): 7, d1: 14, d2: 9, d4: 5, "total": 42}
+        self._hashes["art:images"] = {today.isoformat(): 4, d1: 8, d2: 5, d4: 2, "total": 19}
         cipher = Fernet(fernet_key.encode())
-        sample = {
-            "date": datetime.now(timezone.utc).isoformat(),
-            "text": "Local preview sample feedback — submit a new comment on the main page to see it appear here live.",
-        }
-        self._lists["art:inbox"] = [cipher.encrypt(json.dumps(sample).encode()).decode()]
+        samples = [
+            {
+                "date": datetime.now(timezone.utc).isoformat(),
+                "rating": 5,
+                "text": "Local preview sample feedback — convert an image on the main page and rate it to see it appear here live.",
+            },
+            {
+                "date": (datetime.now(timezone.utc) - timedelta(hours=3)).isoformat(),
+                "rating": 4,
+                "text": "",
+            },
+        ]
+        self._lists["art:inbox"] = [cipher.encrypt(json.dumps(s).encode()).decode() for s in samples]
 
 
 def main() -> None:
