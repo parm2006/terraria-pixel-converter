@@ -32,9 +32,28 @@ MAX_IMAGE_PIXELS = 16_000_000
 ALLOWED_IMAGE_FORMATS = {
     "PNG": "image/png",
     "JPEG": "image/jpeg",
+    "MPO": "image/jpeg",
     "WEBP": "image/webp",
+    "GIF": "image/gif",
+    "BMP": "image/bmp",
+    "AVIF": "image/avif",
+    "TIFF": "image/tiff",
+    "ICO": "image/x-icon",
+    "TGA": "image/x-tga",
 }
-ALLOWED_CONTENT_TYPES = frozenset(ALLOWED_IMAGE_FORMATS.values())
+ALLOWED_CONTENT_TYPES = frozenset({
+    *ALLOWED_IMAGE_FORMATS.values(),
+    "image/x-png",
+    "image/apng",
+    "image/jpg",
+    "image/pjpeg",
+    "image/x-bmp",
+    "image/x-ms-bmp",
+    "image/x-tiff",
+    "image/vnd.microsoft.icon",
+    "image/tga",
+})
+SUPPORTED_FORMATS_LABEL = "PNG, JPG/JPEG, WebP, GIF, BMP, AVIF, TIFF, ICO, or TGA"
 DB_DIR = Path(__file__).resolve().parents[1] / "data"
 STATIC_DIR = Path(__file__).resolve().parents[1] / "site" / "dist"
 BLOCKS = load_database(DB_DIR, "blocks")
@@ -71,11 +90,12 @@ def _png_data_url(image: Image.Image) -> str:
 
 
 def _decode_upload(body: bytes) -> Image.Image:
-    """Decode only a complete, non-animated image in the supported formats.
+    """Decode only a complete image in the supported raster formats.
 
     The detected Pillow format is authoritative.  A filename or HTTP
     Content-Type is user-controlled metadata and is never used to decide how
-    the bytes are handled.
+    the bytes are handled.  Multi-frame inputs (such as camera MPO JPEGs or
+    animated sprites) use their primary first frame.
     """
     try:
         # verify() validates the full file structure without retaining decoded
@@ -86,9 +106,7 @@ def _decode_upload(body: bytes) -> Image.Image:
             with Image.open(BytesIO(body)) as opened:
                 detected_format = opened.format
                 if detected_format not in ALLOWED_IMAGE_FORMATS:
-                    raise ValueError("Only PNG, JPG, and WebP images are allowed")
-                if getattr(opened, "n_frames", 1) != 1:
-                    raise ValueError("Animated images are not supported")
+                    raise ValueError(f"Unsupported image format. Use {SUPPORTED_FORMATS_LABEL}")
                 opened.verify()
 
             with Image.open(BytesIO(body)) as opened:
@@ -96,6 +114,8 @@ def _decode_upload(body: bytes) -> Image.Image:
                 # a strictly allowlisted image codec.
                 if opened.format != detected_format:
                     raise ValueError("The uploaded image could not be validated")
+                if getattr(opened, "n_frames", 1) > 1:
+                    opened.seek(0)
                 source = ImageOps.exif_transpose(opened).convert("RGBA")
                 source.load()
     except ValueError:
@@ -107,7 +127,7 @@ def _decode_upload(body: bytes) -> Image.Image:
         OSError,
         SyntaxError,
     ) as error:
-        raise ValueError("The uploaded file is not a valid PNG, JPG, or WebP image") from error
+        raise ValueError(f"The uploaded file is not a valid {SUPPORTED_FORMATS_LABEL} image") from error
 
     if source.width * source.height > MAX_IMAGE_PIXELS:
         raise ValueError("Image is too large; maximum decoded size is 16 megapixels")
@@ -326,7 +346,7 @@ class handler(BaseHTTPRequestHandler):
                 return
             content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
             if content_type not in ALLOWED_CONTENT_TYPES:
-                self._send_json(415, {"error": "Content-Type must be image/png, image/jpeg, or image/webp"})
+                self._send_json(415, {"error": f"Unsupported Content-Type. Use {SUPPORTED_FORMATS_LABEL}"})
                 return
             body = self.rfile.read(content_length)
             if len(body) != content_length:

@@ -21,7 +21,7 @@ Open [localhost:8000](http://localhost:8000). This serves the static UI and Pyth
 
 ## Using the web app
 
-1. Upload a single-frame PNG, JPG, or WebP (maximum 4,000,000 bytes; 16 megapixels decoded).
+1. Upload a PNG, JPG/JPEG, WebP, GIF, BMP, AVIF, TIFF, ICO, or TGA image (maximum 4,000,000 bytes; 16 megapixels decoded). Multi-frame inputs such as animated sprites or camera MPO JPEGs use their first frame.
 2. Leave pixel size on **Auto**, or enter source-image pixels per output tile.
 3. Choose blocks, walls, or both and adjust background removal if needed.
 4. Convert, inspect the preview and materials list, and download the results.
@@ -71,10 +71,11 @@ only returned images are newly generated PNG data URLs. This means there is no
 upload filename, upload directory, or user-uploaded file URL that could be
 executed as a script.
 
-The API accepts only `image/png`, `image/jpeg`, and `image/webp` requests and
+The API accepts only allowlisted raster image MIME types (`PNG`, `JPG/JPEG`, `WebP`, `GIF`, `BMP`, `AVIF`, `TIFF`, `ICO`, `TGA`) and
 then independently verifies the actual file structure with Pillow. Files are
-accepted only when their detected format is PNG, JPEG, or WebP, are complete,
-are single-frame, and stay within the byte and decoded-pixel limits. The static
+accepted only when their detected format is in the allowlist (including camera
+`MPO` JPEGs), are complete, and stay within the byte and decoded-pixel limits
+(multi-frame inputs use their primary first frame). The static
 site is served from an explicit fixed-file allowlist with `nosniff` and a
 Content Security Policy; uploaded content is never served back directly.
 

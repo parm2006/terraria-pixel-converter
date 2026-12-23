@@ -141,11 +141,63 @@ async function checkApi() {
   updateConvertState();
 }
 
+const EXTENSION_MIME_TYPES = {
+  png: "image/png",
+  apng: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  jpe: "image/jpeg",
+  jfif: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
+  bmp: "image/bmp",
+  dib: "image/bmp",
+  avif: "image/avif",
+  tif: "image/tiff",
+  tiff: "image/tiff",
+  ico: "image/x-icon",
+  tga: "image/x-tga",
+};
+
+const ALLOWED_MIME_TYPES = new Set([
+  "image/png",
+  "image/x-png",
+  "image/apng",
+  "image/jpeg",
+  "image/jpg",
+  "image/pjpeg",
+  "image/webp",
+  "image/gif",
+  "image/bmp",
+  "image/x-bmp",
+  "image/x-ms-bmp",
+  "image/avif",
+  "image/tiff",
+  "image/x-tiff",
+  "image/x-icon",
+  "image/vnd.microsoft.icon",
+  "image/tga",
+  "image/x-tga",
+]);
+
+function resolveUploadMimeType(file) {
+  const rawType = (file.type || "").split(";", 1)[0].trim().toLowerCase();
+  if (ALLOWED_MIME_TYPES.has(rawType)) {
+    return rawType === "image/jpg" || rawType === "image/pjpeg" ? "image/jpeg" : rawType;
+  }
+  const match = /\.([a-z0-9]+)$/i.exec(file.name || "");
+  if (match && EXTENSION_MIME_TYPES[match[1].toLowerCase()]) {
+    return EXTENSION_MIME_TYPES[match[1].toLowerCase()];
+  }
+  return null;
+}
+
 function acceptFile(file) {
   clearError();
   if (!file) return;
-  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
-    showError("Choose a PNG, JPG, or WebP image.");
+  const uploadType = resolveUploadMimeType(file);
+  if (!uploadType) {
+    showError("Choose a PNG, JPG/JPEG, WebP, GIF, BMP, AVIF, TIFF, ICO, or TGA image.");
     return;
   }
   if (file.size > 4_000_000) {
@@ -153,6 +205,7 @@ function acceptFile(file) {
     return;
   }
   state.file = file;
+  state.fileType = uploadType;
   elements.dropzone.classList.add("has-file");
   elements.fileName.textContent = `${file.name} · ${(file.size / 1024).toFixed(0)} KB`;
   updateConvertState();
@@ -328,7 +381,7 @@ async function convertImage() {
   try {
     const response = await fetch(`/api/convert?${params}`, {
       method: "POST",
-      headers: { "Idempotency-Key": crypto.randomUUID?.() ?? "", "Content-Type": state.file.type || "application/octet-stream", Accept: "application/json" },
+      headers: { "Idempotency-Key": crypto.randomUUID?.() ?? "", "Content-Type": state.fileType || resolveUploadMimeType(state.file) || "image/png", Accept: "application/json" },
       body: state.file,
     });
     const payload = await response.json().catch(() => ({}));

@@ -74,14 +74,33 @@ class GridCleanupTests(unittest.TestCase):
     def test_upload_validation_uses_actual_file_content(self):
         from api.convert import convert_request
 
-        # A valid image in an unapproved format is rejected even though Pillow
-        # can decode it; the server does not trust a client filename or MIME.
-        gif = BytesIO()
-        Image.new('RGB', (2, 2), 'red').save(gif, format='GIF')
-        with self.assertRaisesRegex(ValueError, 'Only PNG, JPG, and WebP'):
-            convert_request(gif.getvalue(), 'pixel_width=1')
+        # Every supported raster format (including JPEG and multi-frame GIF) converts cleanly.
+        sample = self.native.resize((20, 18), Image.Resampling.NEAREST)
+        for fmt, src, kwargs in [
+            ('PNG', sample, {}),
+            ('JPEG', sample.convert('RGB'), {'quality': 90}),
+            ('WEBP', sample, {}),
+            ('GIF', sample.convert('RGB'), {'save_all': True, 'append_images': [sample.convert('RGB')]}),
+            ('BMP', sample.convert('RGB'), {}),
+            ('AVIF', sample, {}),
+            ('TIFF', sample, {}),
+            ('ICO', sample, {'sizes': [(16, 16), (32, 32)]}),
+            ('TGA', sample, {}),
+        ]:
+            with self.subTest(format=fmt):
+                buf = BytesIO()
+                src.save(buf, format=fmt, **kwargs)
+                result = convert_request(buf.getvalue(), 'pixel_width=1&remove_background=0')
+                self.assertGreater(result['visible_pixels'], 0)
 
-        with self.assertRaisesRegex(ValueError, 'not a valid PNG, JPG, or WebP'):
+        # A valid image in an unapproved format is still rejected even though Pillow
+        # can decode it; the server does not trust a client filename or MIME.
+        ppm = BytesIO()
+        Image.new('RGB', (2, 2), 'red').save(ppm, format='PPM')
+        with self.assertRaisesRegex(ValueError, 'Unsupported image format'):
+            convert_request(ppm.getvalue(), 'pixel_width=1')
+
+        with self.assertRaisesRegex(ValueError, 'not a valid'):
             convert_request(b'<svg xmlns="http://www.w3.org/2000/svg"></svg>', '')
 
 
