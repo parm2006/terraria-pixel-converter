@@ -266,7 +266,10 @@ class handler(BaseHTTPRequestHandler):
         params = parse_qs(parsed.query)
         callback = parsed.path == "/api/convert" and ("code" in params or "error" in params)
         entry = owner_auth.private_path()
-        if not callback and not re.fullmatch(r"/[0-9a-f]{48}", parsed.path):
+        is_owner_route = (entry is not None and parsed.path == entry) or bool(
+            re.fullmatch(r"/[0-9a-f]{48}", parsed.path)
+        )
+        if not callback and not is_owner_route:
             self._serve_route(head_only=False)
             return
         self.response_cookies = []
@@ -277,18 +280,20 @@ class handler(BaseHTTPRequestHandler):
                     if route:
                         owner_view.serve(self, route)
                         return
-                elif parsed.path == owner_auth.active_route(self):
-                    owner_view.serve(self, parsed.path)
-                    return
-                elif parsed.path == entry:
-                    status, payload = owner_auth.begin(self)
-                    if status == 200:
-                        self.send_response(303)
-                        self._private_headers()
-                        self.send_header("Location", payload["url"])
-                        self.send_header("X-Robots-Tag", "noindex, nofollow")
-                        self.end_headers()
+                else:
+                    active = owner_auth.active_route(self)
+                    if active and parsed.path in (active, entry):
+                        owner_view.serve(self, active)
                         return
+                    if parsed.path == entry:
+                        status, payload = owner_auth.begin(self)
+                        if status == 200:
+                            self.send_response(303)
+                            self._private_headers()
+                            self.send_header("Location", payload["url"])
+                            self.send_header("X-Robots-Tag", "noindex, nofollow")
+                            self.end_headers()
+                            return
         except Exception:
             # Never echo the private path, authorization code or provider errors.
             pass

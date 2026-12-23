@@ -11,3 +11,4 @@ site/.openai/
 .env
 .env.*
 check_insights.py
+local_preview.py

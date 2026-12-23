@@ -40,7 +40,10 @@ def digest(value):
 
 def read_cookie(request, name):
     cookie = SimpleCookie()
-    cookie.load(request.headers.get("Cookie", ""))
+    try:
+        cookie.load(request.headers.get("Cookie", ""))
+    except Exception:
+        return ""
     value = cookie[name].value if name in cookie else ""
     return value if re.fullmatch("[0-9a-f]{64}", value) else ""
 
@@ -131,8 +134,9 @@ def session_key(request):
 
 
 def private_path():
-    value = os.getenv("OWNER_PATH", "")
-    return "/" + value if re.fullmatch(r"[a-f0-9]{48}", value) else None
+    raw = os.environ.get("OWNER_PATH", "admin-panel")
+    value = raw.strip().lstrip("/")
+    return "/" + value if re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", value) else None
 
 
 def valid_host(request):

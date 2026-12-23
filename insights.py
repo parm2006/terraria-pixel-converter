@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from cryptography.fernet import Fernet, MultiFernet
 
 import owner_auth
-from insights_store import command, fingerprint
+from insights_store import command, fingerprint, redis_url
 
 
 # Reserve and increment together, even across concurrent function instances.
@@ -34,7 +34,7 @@ def count(metric, identity, ttl):
 
 def converted(request):
     event_id = request.headers.get("Idempotency-Key", "")
-    if not os.getenv("UPSTASH_REDIS_REST_URL"):
+    if not redis_url():
         return
     identity = (event_id.lower() if re.fullmatch(r"[0-9a-fA-F-]{36}", event_id)
                 else uuid.uuid4().hex)

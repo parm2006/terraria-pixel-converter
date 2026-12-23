@@ -93,7 +93,7 @@ The private dashboard is served only after GitHub authentication. Keep this sour
 | Server variable | Source |
 | --- | --- |
 | OWNER_ORIGIN | Stable preview origin. Production defaults to https://terraria-pixel-art-converter.vercel.app |
-| OWNER_PATH | A fresh 48-character lowercase hex value generated privately with `python -c "import secrets; print(secrets.token_hex(24))"`. Save it as a server secret without a slash. Use different values in preview and production. |
+| OWNER_PATH | Optional admin entry path without a leading slash. Defaults to `admin-panel` (access is always enforced by GitHub OAuth checking owner ID `150487691`; set to empty string to disable or to a custom slug / 48-char hex value). |
 | OWNER_GITHUB_CLIENT_ID | OAuth app client ID |
 | OWNER_GITHUB_CLIENT_SECRET | OAuth app client secret |
 | UPSTASH_REDIS_REST_URL | Dedicated database's HTTPS REST URL |
@@ -118,6 +118,16 @@ Each click creates a random browser marker with a lifetime of up to one year. Re
 - Feedback is limited to 1,000 characters and one accepted message per IP per ten minutes. The latest 500 encrypted comments persist until displaced or deleted. To rotate encryption keys, prepend a new key in FEEDBACK_KEYS separated by a comma. Retain old keys while their messages remain. Losing a key makes those messages unreadable. Anyone with control of the deployment can alter the app, so protect admin accounts. Never log request bodies, cookies, OAuth exchanges or credentials.
 - JavaScript page loads count at most once per public IP per 600 seconds from the last counted visit. Shared or changing IPs, bots and blocked scripts affect this estimate. The app suppresses HTTP access logging and stores purpose-specific HMACs for ten minutes. Hosting providers may keep separate logs. Use direct Vercel ingress.
 - Each successful server conversion counts once per random Idempotency-Key for 24 hours. Reuse the same UUID for retries. Manual conversions are new operations. Analytics receive no filenames or image data. Daily UTC counts and totals persist. A storage outage can lose counts. Failed feedback submissions show an error.
+
+### Local preview (simulated GitHub OAuth & Redis)
+
+To preview both the converter and `/admin-panel` locally without Upstash or a GitHub OAuth app:
+
+```bash
+python local_preview.py
+```
+
+Then open `http://localhost:8000` (converter) or `http://localhost:8000/admin-panel` (admin dashboard). Use `--as-stranger` to confirm a non-owner GitHub ID gets `404`.
 
 ### Optional integration test
 
