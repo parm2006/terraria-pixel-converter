@@ -116,6 +116,16 @@ class MemoryRedis:
                     items.insert(0, row)
                     del items[500:]
                     return 1
+                if "HDEL" in script:
+                    # insights.CLEAR_DAY
+                    day = str(args[4])
+                    for hash_key in (str(args[2]), str(args[3])):
+                        table = self._hashes.get(hash_key)
+                        if table and day in table:
+                            removed = int(table.pop(day, 0))
+                            if removed > 0:
+                                table["total"] = max(0, int(table.get("total", 0)) - removed)
+                    return 1
                 if "INCR" in script:
                     # owner_auth.LIMIT
                     key = str(args[2])

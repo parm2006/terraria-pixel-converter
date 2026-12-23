@@ -21,6 +21,23 @@ redis.call('LPUSH', KEYS[1], ARGV[1])
 redis.call('LTRIM', KEYS[1], 0, 499)
 return 1
 """
+CLEAR_DAY = """
+for _, key in ipairs(KEYS) do
+    local n = tonumber(redis.call('HGET', key, ARGV[1]) or '0')
+    redis.call('HDEL', key, ARGV[1])
+    if n > 0 then
+        local total = tonumber(redis.call('HGET', key, 'total') or '0')
+        local next_total = math.max(0, total - n)
+        redis.call('HSET', key, 'total', next_total)
+    end
+end
+return 1
+"""
+
+
+def clear_day(day):
+    datetime.strptime(day, "%Y-%m-%d")
+    command("EVAL", CLEAR_DAY, 2, "art:visits", "art:images", day)
 
 
 def count(metric):
@@ -76,8 +93,8 @@ def handle(request, action):
     except (ValueError, RecursionError):
         return 400, {}
     try:
-        if action in ("owner", "logout", "exclude", "revoke"):
-            return owner_auth.private_action(request, action, dashboard)
+        if action in ("owner", "logout", "exclude", "revoke", "clear_day"):
+            return owner_auth.private_action(request, action, dashboard, data=data, clear_day=clear_day)
         if action == "visit":
             if not owner_auth.excluded(request):
                 count("visits")

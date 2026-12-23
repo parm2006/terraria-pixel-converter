@@ -51,7 +51,11 @@ p, time { color:#bcc9b3; margin:.5em 0 }
 .day-table tr.is-quiet { opacity:.55 }
 .today-tag { display:inline-block; margin-left:8px; padding:1px 6px; border-radius:4px;
   background:#e2b85d; color:#0c130e; font-size:.7rem; font-weight:800; vertical-align:middle }
-.bar-cell { width:34% }
+.bar-cell { width:30% }
+.act-cell { text-align:right; width:74px }
+.clear-day { padding:5px 10px; min-height:32px; font-size:.78rem; color:#f39a88; border-color:#704039; background:#261716 }
+.clear-day:hover:not(:disabled) { background:#381e1c }
+.clear-day:disabled { opacity:.45; cursor:wait }
 progress.day-bar { width:100%; height:8px; appearance:none; border:0; border-radius:4px; background:#233225; display:block }
 progress.day-bar::-webkit-progress-bar { background:#233225; border-radius:4px }
 progress.day-bar::-webkit-progress-value { background:#9ac578; border-radius:4px }
@@ -86,7 +90,7 @@ time { font-size:.85rem }
   <div class="card"><strong id="avgRating">—</strong><small id="ratingCount">Anonymous ratings</small></div>
 </div>
 <table class="day-table" aria-label="Daily visits and images processed">
-  <thead><tr><th>Day (UTC)</th><th class="num">Visits</th><th class="num">Images</th><th class="bar-cell">Activity</th></tr></thead>
+  <thead><tr><th>Day (UTC)</th><th class="num">Visits</th><th class="num">Images</th><th class="bar-cell">Activity</th><th class="act-cell"></th></tr></thead>
   <tbody id="dayRows"></tbody>
 </table>
 <p>Every page load and successful conversion counts immediately. No visitor IP addresses are stored.</p>
@@ -97,8 +101,8 @@ time { font-size:.85rem }
 history.replaceState(null, "", "@ENTRY@");
 const $ = id => document.getElementById(id);
 let timer, generation = 0;
-const post = action => fetch("/api/convert?insights=" + action, {
-  method:"POST", headers:{"Content-Type":"application/json"}, body:"{}",
+const post = (action, body = {}) => fetch("/api/convert?insights=" + action, {
+  method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body),
   redirect:"error", keepalive:action === "logout"
 });
 function clearPage(message) {
@@ -204,7 +208,32 @@ async function load() {
         bars.append(vBar, iBar);
         barTd.append(bars);
 
-        tr.append(dayTd, visitTd, imgTd, barTd);
+        const actTd = document.createElement("td");
+        actTd.className = "act-cell";
+        if (v > 0 || img > 0) {
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "clear-day";
+          clearBtn.textContent = "Clear";
+          clearBtn.setAttribute("aria-label", `Clear metrics for ${date}`);
+          clearBtn.onclick = async () => {
+            if (!confirm(`Clear ${v} visit(s) and ${img} image(s) for ${formatUtcDay(date)} (${date})? This also subtracts them from All time.`)) return;
+            clearBtn.disabled = true;
+            try {
+              const update = await post("clear_day", { day: date });
+              if (!update.ok) throw new Error();
+              if (generation === current) await load();
+            } catch {
+              if (generation === current) {
+                status.textContent = "Could not clear that day. Reload to check.";
+                clearBtn.disabled = false;
+              }
+            }
+          };
+          actTd.append(clearBtn);
+        }
+
+        tr.append(dayTd, visitTd, imgTd, barTd, actTd);
         tbody.append(tr);
       }
     };

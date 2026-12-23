@@ -158,7 +158,7 @@ def excluded(request):
     return bool(token and command("EXISTS", "art:exclude:" + digest(token)))
 
 
-def private_action(request, action, dashboard):
+def private_action(request, action, dashboard, data=None, clear_day=None):
     # Anonymous requests match the behavior of unknown actions.
     if not private_path() or not valid_host(request) or not active_route(request):
         return 404, {}
@@ -173,6 +173,15 @@ def private_action(request, action, dashboard):
         result["excluded"] = excluded(request)
         result["seconds"] = max(0, command("TTL", session_key(request)))
         return 200, result
+    if action == "clear_day":
+        day = (data or {}).get("day", "")
+        if not clear_day or not isinstance(day, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            return 400, {}
+        try:
+            clear_day(day)
+        except ValueError:
+            return 400, {}
+        return 200, {}
     if action == "exclude":
         if not excluded(request):
             token = secrets.token_hex(32)
