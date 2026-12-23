@@ -17,6 +17,7 @@ const elements = {
   timeStat: $("#timeStat"),
   zoom: $("#zoom"),
   zoomValue: $("#zoomValue"),
+  fitZoom: $("#fitZoom"),
   showGrid: $("#showGrid"),
   materialTotal: $("#materialTotal"),
   materialSearch: $("#materialSearch"),
@@ -237,13 +238,45 @@ function imageFromUrl(url) {
   });
 }
 
+function formatZoom(zoom) {
+  return Number.isInteger(zoom) ? `${zoom}×` : `${zoom.toFixed(2).replace(/\.?0+$/, "")}×`;
+}
+
+function fitPreviewZoom() {
+  if (!state.result) return;
+  const stage = $("#canvasStage");
+  const { width, height } = state.result.grid;
+  const padding = 28;
+  const availW = Math.max(120, (stage?.clientWidth || 600) - padding);
+  const availH = Math.max(120, (stage?.clientHeight || 420) - padding);
+  const rawFit = Math.min(availW / width, availH / height);
+  const maxZoom = Number(elements.zoom.max || 32);
+
+  let target;
+  if (rawFit >= 1) {
+    target = Math.min(maxZoom, Math.max(1, Math.floor(rawFit)));
+    elements.zoom.min = "1";
+    elements.zoom.step = "1";
+  } else {
+    target = Math.max(0.05, Math.floor(rawFit * 20) / 20);
+    elements.zoom.min = String(target);
+    elements.zoom.step = "0.05";
+  }
+  elements.zoom.value = String(target);
+  if (stage) {
+    stage.scrollLeft = 0;
+    stage.scrollTop = 0;
+  }
+  renderPreview();
+}
+
 function renderPreview() {
   if (!state.mappedImage || !state.result) return;
-  const zoom = Number(elements.zoom.value);
+  const zoom = Math.max(0.05, Number(elements.zoom.value) || 1);
   const { width, height } = state.result.grid;
   const canvas = elements.resultCanvas;
-  canvas.width = width * zoom;
-  canvas.height = height * zoom;
+  canvas.width = Math.max(1, Math.round(width * zoom));
+  canvas.height = Math.max(1, Math.round(height * zoom));
   const context = canvas.getContext("2d");
   context.imageSmoothingEnabled = false;
   context.clearRect(0, 0, canvas.width, canvas.height);
@@ -263,7 +296,7 @@ function renderPreview() {
     }
     context.stroke();
   }
-  elements.zoomValue.textContent = `${zoom}×`;
+  elements.zoomValue.textContent = formatZoom(zoom);
 }
 
 function hideCellTooltip() {
@@ -423,13 +456,14 @@ async function convertImage() {
     elements.emptyState.hidden = true;
     elements.resultCanvas.hidden = false;
     elements.zoom.disabled = false;
+    elements.fitZoom.disabled = false;
     elements.materialSearch.disabled = false;
     elements.downloadClean.disabled = false;
     elements.downloadMapped.disabled = false;
     elements.downloadTedit.disabled = false;
     elements.downloadCsv.disabled = false;
     elements.materialSearch.value = "";
-    renderPreview();
+    fitPreviewZoom();
     renderMaterials();
     revealPostFeedback();
     announce(`Conversion complete. Grid ${payload.grid.width} by ${payload.grid.height}, ${payload.materials.length} material types.`);
@@ -447,6 +481,7 @@ async function convertImage() {
 
 elements.convertButton.addEventListener("click", convertImage);
 elements.zoom.addEventListener("input", renderPreview);
+elements.fitZoom.addEventListener("click", fitPreviewZoom);
 elements.showGrid.addEventListener("change", renderPreview);
 elements.resultCanvas.addEventListener("pointermove", showCellTooltip);
 elements.resultCanvas.addEventListener("pointerleave", hideCellTooltip);
