@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import time
 import warnings
 from io import BytesIO
@@ -13,6 +14,9 @@ from urllib.parse import parse_qs, urlparse
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+import insights
+import owner_auth
+import owner_view
 from grid_cleanup import recover_grid
 from pixel_art import (
     count_visible_colors,
@@ -175,14 +179,24 @@ def convert_request(body: bytes, query: str) -> dict:
 
 
 class handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        # BaseHTTPRequestHandler otherwise logs raw client addresses.
+        pass
+
+    def _private_headers(self):
+        self.send_header("Cache-Control", "private, no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        for cookie in getattr(self, "response_cookies", []):
+            self.send_header("Set-Cookie", cookie)
+
     def _send_json(self, status: int, payload: dict) -> None:
-        encoded = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+        encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(encoded)))
-        self.send_header("Cache-Control", "no-store")
+        self._private_headers()
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.end_headers()
         self.wfile.write(encoded)
 
@@ -202,7 +216,7 @@ class handler(BaseHTTPRequestHandler):
         self.send_header(
             "Content-Security-Policy",
             "default-src 'self'; base-uri 'none'; object-src 'none'; "
-            "frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'",
+            "frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'",
         )
         self.end_headers()
         if not head_only:
@@ -248,12 +262,47 @@ class handler(BaseHTTPRequestHandler):
         self._serve_route(head_only=True)
 
     def do_GET(self) -> None:
-        self._serve_route(head_only=False)
+        parsed = urlparse(self.path)
+        params = parse_qs(parsed.query)
+        callback = parsed.path == "/api/convert" and ("code" in params or "error" in params)
+        entry = owner_auth.private_path()
+        if not callback and not re.fullmatch(r"/[0-9a-f]{48}", parsed.path):
+            self._serve_route(head_only=False)
+            return
+        self.response_cookies = []
+        try:
+            if entry and owner_auth.valid_host(self):
+                if callback:
+                    route = owner_auth.finish(self, params)
+                    if route:
+                        owner_view.serve(self, route)
+                        return
+                elif parsed.path == owner_auth.active_route(self):
+                    owner_view.serve(self, parsed.path)
+                    return
+                elif parsed.path == entry:
+                    status, payload = owner_auth.begin(self)
+                    if status == 200:
+                        self.send_response(303)
+                        self._private_headers()
+                        self.send_header("Location", payload["url"])
+                        self.send_header("X-Robots-Tag", "noindex, nofollow")
+                        self.end_headers()
+                        return
+        except Exception:
+            # Never echo the private path, authorization code or provider errors.
+            pass
+        self._send_json(404, {"error": "Not found"})
 
     def do_POST(self) -> None:
         try:
             if urlparse(self.path).path != "/api/convert":
                 self._send_json(404, {"error": "Not found"})
+                return
+            action = parse_qs(urlparse(self.path).query).get("insights")
+            if action:
+                self.response_cookies = []
+                self._send_json(*insights.handle(self, action[0]))
                 return
             content_length_header = self.headers.get("Content-Length")
             if content_length_header is None:
@@ -279,6 +328,7 @@ class handler(BaseHTTPRequestHandler):
                 self._send_json(400, {"error": "Upload body was incomplete"})
                 return
             result = convert_request(body, urlparse(self.path).query)
+            insights.converted(self)
             self._send_json(200, result)
         except ValueError as error:
             self._send_json(400, {"error": str(error)})

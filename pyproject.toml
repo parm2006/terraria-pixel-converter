@@ -3,6 +3,7 @@ name = "terraria-pixel-converter"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+  "cryptography>=46,<50",
   "Pillow==12.3.0",
   "proper-pixel-art==1.7.2",
   "requests>=2.32,<3",

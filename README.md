@@ -77,3 +77,56 @@ accepted only when their detected format is PNG, JPEG, or WebP, are complete,
 are single-frame, and stay within the byte and decoded-pixel limits. The static
 site is served from an explicit fixed-file allowlist with `nosniff` and a
 Content Security Policy; uploaded content is never served back directly.
+
+## Private insights deployment
+
+This branch adds private analytics and feedback to the existing Vercel Python handler. Use the existing project and production hostname. The converter still works independently of the private service. No production credentials belong in the repository, client JavaScript, screenshots or chat.
+
+The private dashboard is served only after GitHub authentication. Keep this source in a private deployment if you want the dashboard's existence to stay out of public Git history. Even an unmerged branch in a public repository is visible to others. Avoid publishing the source or deployment logs. The private path is an extra layer of discretion. Anyone who learns it still has to pass the account check.
+
+### Configure an isolated preview first
+
+1. Choose a stable HTTPS preview URL, a dedicated Upstash Redis database with eviction disabled, and a separate GitHub OAuth app for testing. Use free plans only when available. Do not use production secrets, the production database or the production OAuth app on a preview. Keep the database close to the Vercel function.
+2. Register an [OAuth app](https://github.com/settings/applications/new). Enter the site origin as the homepage and the same origin plus `/api/convert` as the authorization callback. Leave device flow disabled. Use this app for identity only, with no additional scopes. Enable two-factor authentication or a passkey on the owner GitHub account. The server accepts only the repository owner's verified numeric GitHub ID (150487691). A username alone cannot grant access.
+3. Open the existing project in Vercel → Settings → Environment Variables. Set the variables below for the test branch only. Leave system environment variables enabled. Keep the origin exact, including https and without a trailing slash. Mark credentials and key material as Secret. Do not give untrusted PRs access to the secrets.
+
+| Server variable | Source |
+| --- | --- |
+| OWNER_ORIGIN | Stable preview origin. Production defaults to https://terraria-pixel-art-converter.vercel.app |
+| OWNER_PATH | A fresh 48-character lowercase hex value generated privately with `python -c "import secrets; print(secrets.token_hex(24))"`. Save it as a server secret without a slash. Use different values in preview and production. |
+| OWNER_GITHUB_CLIENT_ID | OAuth app client ID |
+| OWNER_GITHUB_CLIENT_SECRET | OAuth app client secret |
+| UPSTASH_REDIS_REST_URL | Dedicated database's HTTPS REST URL |
+| UPSTASH_REDIS_REST_TOKEN | Its read/write REST token |
+| IP_HASH_KEY | Independent random key, generated privately with `python -c "import secrets; print(secrets.token_hex(32))"` |
+| FEEDBACK_KEYS | After installing the requirements, run `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` locally. Keep a private backup of this key. |
+
+4. Redeploy the preview. Use the existing Python entry point and lockfile. Confirm `/api/convert` returns ready. Visit the homepage twice from a test browser, convert a PNG and submit a harmless feedback message. Open the exact site origin followed by a slash and the OWNER_PATH value in a separate browser. This is the sign-in bookmark. It starts GitHub sign-in. After authentication, the address changes to a fresh, session-specific URL. Opening that address without the matching active cookie returns the ordinary 404 response. Check that private data is absent before authentication, then sign in with GitHub. Verify one visit, one image and the test comment. Press **Sign out** to revoke the session.
+5. Before releasing to production, configure **Production** separately with new keys, a dedicated database and a dedicated OAuth app. Homepage is `https://terraria-pixel-art-converter.vercel.app` and callback is `https://terraria-pixel-art-converter.vercel.app/api/convert`. Deploy and confirm only the owner can access the report. Never deploy the old bearer-token patch alongside this version.
+
+### Private bookmark and one-click exclusion
+
+Bookmark the production origin followed by a slash and the exact OWNER_PATH value. Keep the bookmark private. Bookmark the original sign-in link, not the temporary dashboard URL. The path can appear in browser history and infrastructure logs. Never put it in client assets, robots.txt, sitemaps or GitHub. If the link leaks, change OWNER_PATH and redeploy. The path cannot grant access by itself.
+
+Open this bookmark directly before using the converter on each PC. Sign in as the owner on GitHub and press **Exclude this PC**. Verify **This PC is excluded**, then sign out. Repeat on the second computer. To undo an exclusion on a computer, sign in there and press **Count this PC again**.
+
+Each click creates a random browser marker with a lifetime of up to one year. Redis stores only its digest as the exclusion key. No computer name, hardware ID or IP address is needed to enroll. Clearing cookies, changing browser profiles, using private browsing or changing hostnames requires re-enrollment. The marker cannot read feedback or modify settings. Other visitors sharing the IP still count. Exclusions affect future visits and successful conversions only.
+
+### Security and retention
+
+- OAuth uses PKCE and single-use state tied to a five-minute browser cookie. The GitHub token is used server-side only for the identity check. Cookies are host-only, Secure and HttpOnly. The server checks the exact origin, session and owner on private reads and changes. Sessions expire after ten minutes and are revoked on explicit logout. Discard old deployments and rotate IP_HASH_KEY to invalidate existing sessions if needed. Keep the GitHub account, deployment and storage admin access private.
+- Feedback is limited to 1,000 characters and one accepted message per IP per ten minutes. The latest 500 encrypted comments persist until displaced or deleted. To rotate encryption keys, prepend a new key in FEEDBACK_KEYS separated by a comma. Retain old keys while their messages remain. Losing a key makes those messages unreadable. Anyone with control of the deployment can alter the app, so protect admin accounts. Never log request bodies, cookies, OAuth exchanges or credentials.
+- JavaScript page loads count at most once per public IP per 600 seconds from the last counted visit. Shared or changing IPs, bots and blocked scripts affect this estimate. The app suppresses HTTP access logging and stores purpose-specific HMACs for ten minutes. Hosting providers may keep separate logs. Use direct Vercel ingress.
+- Each successful server conversion counts once per random Idempotency-Key for 24 hours. Reuse the same UUID for retries. Manual conversions are new operations. Analytics receive no filenames or image data. Daily UTC counts and totals persist. A storage outage can lose counts. Failed feedback submissions show an error.
+
+### Optional integration test
+
+After installing the app dependencies in a disposable environment:
+
+```sh
+python -m pip install 'fakeredis[lua]' playwright
+python -m playwright install chromium
+python check_insights.py
+```
+
+This exercises the real Python HTTP handler and two Chromium profiles. GitHub responses and Redis with Lua are simulated. Set HTTP_ONLY=1 to skip Chromium or CHROMIUM to an installed executable path. Never use real credentials for this test.

@@ -8,3 +8,7 @@ images/
 local_outputs/
 
 .vercel
+
+# Server-only environment files
+.env
+.env.*

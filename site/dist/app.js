@@ -328,7 +328,7 @@ async function convertImage() {
   try {
     const response = await fetch(`/api/convert?${params}`, {
       method: "POST",
-      headers: { "Content-Type": state.file.type || "application/octet-stream", Accept: "application/json" },
+      headers: { "Idempotency-Key": crypto.randomUUID?.() ?? "", "Content-Type": state.file.type || "application/octet-stream", Accept: "application/json" },
       body: state.file,
     });
     const payload = await response.json().catch(() => ({}));
@@ -492,3 +492,42 @@ function registerWebMcpTools() {
 
 registerWebMcpTools();
 checkApi();
+
+function insights(action, body = {}, headers = {}) {
+  return fetch("/api/convert?insights=" + action, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify(body),
+    redirect: "error",
+  });
+}
+
+$("#feedbackForm").onsubmit = async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const status = form.querySelector("[role=status]");
+  const button = form.querySelector("button");
+  const comment = $("#comment").value.trim();
+  if (!comment) {
+    status.textContent = "Please write a comment first.";
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const response = await insights("feedback", { comment });
+    if (response.status === 429) {
+      status.textContent = "Please wait ten minutes between comments.";
+      return;
+    }
+    if (!response.ok) throw new Error();
+    form.reset();
+    status.textContent = "Thanks! Your comment was sent privately.";
+  } catch {
+    status.textContent = "Couldn’t confirm delivery. Please try again later.";
+  } finally {
+    button.disabled = false;
+  }
+};
+
+insights("visit").catch(() => {});

@@ -7,3 +7,7 @@ inspect_wiki.py
 scrape_terraria.py
 site/.openai/
 .sites-runtime/
+
+.env
+.env.*
+check_insights.py
