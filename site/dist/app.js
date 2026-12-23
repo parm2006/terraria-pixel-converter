@@ -104,15 +104,16 @@ function bindRange(range, number, output, format = (value) => value) {
 
 function setPixelWidth(value, mode = state.pixelWidthMode) {
   const minimum = Number(elements.pixelWidth.min || 0);
-  const numericValue = Math.max(minimum, Math.round(Number(value) || 0));
-  const rangeMaximum = Math.max(Number(elements.pixelWidth.max || 64), numericValue);
-  state.pixelWidthMode = numericValue === 0 ? "auto" : mode;
-  elements.pixelWidth.max = String(rangeMaximum);
-  elements.pixelWidth.value = String(numericValue);
-  elements.pixelWidthNumber.value = String(numericValue);
+  const maximum = Number(elements.pixelWidthNumber.max || 256);
+  const rawValue = Math.max(minimum, Math.round(Number(value) || 0));
+  const clampedValue = Math.min(maximum, rawValue);
+  state.pixelWidthMode = rawValue === 0 ? "auto" : mode;
+  elements.pixelWidth.max = String(maximum);
+  elements.pixelWidth.value = String(clampedValue);
+  elements.pixelWidthNumber.value = String(clampedValue);
   elements.pixelWidthValue.textContent = state.pixelWidthMode === "auto"
-    ? (numericValue ? `Auto · ${numericValue}px` : "Auto")
-    : `${numericValue}px`;
+    ? (rawValue ? `Auto · ${rawValue}px` : "Auto")
+    : `${clampedValue}px`;
 }
 
 elements.pixelWidth.addEventListener("input", () => {
