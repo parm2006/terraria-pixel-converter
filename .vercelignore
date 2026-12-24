@@ -12,3 +12,7 @@ site/.openai/
 .env.*
 check_insights.py
 local_preview.py
+engine/
+pipeline_lab.py
+build_wasm.py
+bench_wasm.mjs

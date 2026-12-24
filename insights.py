@@ -99,6 +99,10 @@ def handle(request, action):
             if not owner_auth.excluded(request):
                 count("visits")
             return 200, {}
+        if action == "converted":
+            if not owner_auth.excluded(request):
+                count("images")
+            return 200, {}
         if action != "feedback":
             return 404, {}
         raw_rating = data.get("rating")

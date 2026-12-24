@@ -3,7 +3,7 @@
   "functions": {
     "api/convert.py": {
       "maxDuration": 300,
-      "excludeFiles": "{images/**,local_outputs/**,proper_pixel_art_outputs/**,__pycache__/**,site/.openai/**}"
+      "excludeFiles": "{images/**,local_outputs/**,proper_pixel_art_outputs/**,__pycache__/**,site/.openai/**,engine/**}"
     }
   }
 }

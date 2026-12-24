@@ -65,7 +65,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
@@ -117,10 +117,24 @@
             <output id="pixelWidthValue" for="pixelWidth pixelWidthNumber">Auto</output>
           </div>
           <div class="range-row">
-            <input id="pixelWidth" type="range" min="0" max="256" value="0" step="1" />
+            <input id="pixelWidth" type="range" min="0" max="100" value="0" step="1" />
             <input id="pixelWidthNumber" type="number" min="0" max="256" value="0" step="1" aria-label="Pixel size in source-image pixels" />
           </div>
-          <p class="hint">Auto shows the detected size after conversion. Move the slider or enter a value to use a manual size.</p>
+          <p class="hint">Auto shows the detected size after conversion. Log-scale slider gives finer control at small sizes (1–16px).</p>
+          <div class="control-label target-label">
+            <span>Target max size (optional)</span>
+          </div>
+          <div class="target-size-row">
+            <label class="target-field">
+              <span>Max width</span>
+              <input id="targetWidth" type="number" min="0" max="1000" value="0" step="1" aria-label="Target max width in tiles" />
+            </label>
+            <label class="target-field">
+              <span>Max height</span>
+              <input id="targetHeight" type="number" min="0" max="1000" value="0" step="1" aria-label="Target max height in tiles" />
+            </label>
+          </div>
+          <p class="hint">0 = auto. Fits the build inside target tiles while keeping aspect ratio.</p>
         </fieldset>
 
         <fieldset class="control-group">
@@ -145,8 +159,8 @@
             <output id="binSizeValue" for="binSize binSizeNumber">52</output>
           </div>
           <div class="range-row">
-            <input id="binSize" type="range" min="4" max="96" value="52" step="1" />
-            <input id="binSizeNumber" type="number" min="1" max="255" value="52" step="1" aria-label="Noise grouping number" />
+            <input id="binSize" type="range" min="0" max="96" value="52" step="1" />
+            <input id="binSizeNumber" type="number" min="0" max="255" value="52" step="1" aria-label="Noise grouping number" />
           </div>
         </fieldset>
 
@@ -187,6 +201,7 @@
             <p>Select an image, adjust the controls, then convert it.</p>
           </div>
           <canvas id="resultCanvas" aria-label="Terraria material-color reconstruction" hidden></canvas>
+          <span class="original-badge" id="originalBadge" aria-hidden="true" hidden>Original</span>
           <div class="cell-tooltip" id="cellTooltip" role="status" aria-live="polite" hidden></div>
           <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite" hidden>
             <img class="terraria-loader" src="/loading.gif" width="80" height="80" alt="" aria-hidden="true" />
@@ -200,13 +215,14 @@
           <input id="zoom" type="range" min="1" max="32" value="16" step="1" disabled />
           <output id="zoomValue" for="zoom">16×</output>
           <button class="button button-quiet" id="fitZoom" type="button" disabled>Fit</button>
+          <button class="button button-quiet" id="holdOriginal" type="button" disabled title="Hold O (or press and hold) to view the original image">Original <kbd>O</kbd></button>
           <label class="checkbox-row"><input id="showGrid" type="checkbox" /> Show grid</label>
         </div>
 
         <div class="download-row">
           <button class="button button-secondary" id="downloadClean" type="button" disabled>Download clean 1× image</button>
           <button class="button button-secondary" id="downloadMapped" type="button" disabled>Download mapped PNG (full size)</button>
-          <button class="button button-secondary" id="downloadTedit" type="button" disabled>Download for TEdit (1 tile/pixel)</button>
+          <button class="button button-secondary" id="downloadTedit" type="button" disabled>Download TEdit schematic (.TEditSch)</button>
           <button class="button button-secondary" id="downloadCsv" type="button" disabled>Download materials CSV</button>
         </div>
 
@@ -327,6 +343,6 @@
     </dialog>
 
     <div class="sr-only" id="liveStatus" aria-live="polite"></div>
-    <script src="./app.js"></script>
+    <script src="./app.js?v=3"></script>
   </body>
 </html>

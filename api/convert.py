@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import re
 import time
 import warnings
@@ -229,14 +230,16 @@ class handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(content)))
-        self.send_header("Cache-Control", "public, max-age=300")
+        cache_control = "public, max-age=0, must-revalidate" if os.environ.get("VERCEL") == "1" else "no-store"
+        self.send_header("Cache-Control", cache_control)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header(
             "Content-Security-Policy",
             "default-src 'self'; base-uri 'none'; object-src 'none'; "
-            "frame-ancestors 'none'; form-action 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'",
+            "frame-ancestors 'none'; form-action 'none'; img-src 'self' data: blob:; "
+            "style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'",
         )
         self.end_headers()
         if not head_only:
@@ -249,6 +252,9 @@ class handler(BaseHTTPRequestHandler):
             "/index.html": ("index.html", "text/html; charset=utf-8"),
             "/styles.css": ("styles.css", "text/css; charset=utf-8"),
             "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+            "/worker.js": ("worker.js", "text/javascript; charset=utf-8"),
+            "/engine.wasm": ("engine.wasm", "application/wasm"),
+            "/materials.json": ("materials.json", "application/json; charset=utf-8"),
             "/loading.gif": ("loading.gif", "image/gif"),
             "/favicon.ico": ("favicon.ico", "image/x-icon"),
             "/favicon.svg": ("favicon.svg", "image/svg+xml"),

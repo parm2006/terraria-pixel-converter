@@ -16,7 +16,13 @@
         "silver",
         "60"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      270,
+      0
+    ]
   },
   {
     "name": "Adamantite Beam",
@@ -34,7 +40,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 150
   },
   {
     "name": "Adamantite Ore",
@@ -53,7 +60,8 @@
         "silver",
         "15"
       ]
-    }
+    },
+    "id": 111
   },
   {
     "name": "Aetherium Block",
@@ -71,7 +79,8 @@
         "Blue",
         "-"
       ]
-    }
+    },
+    "id": 659
   },
   {
     "name": "Aetherium Brick",
@@ -89,7 +98,8 @@
         "Blue",
         "-"
       ]
-    }
+    },
+    "id": 667
   },
   {
     "name": "Amber",
@@ -108,7 +118,13 @@
         "silver",
         "30"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      108,
+      0
+    ]
   },
   {
     "name": "Amber Gemspark Block",
@@ -126,7 +142,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 268
   },
   {
     "name": "Amber Stone Block",
@@ -145,7 +162,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 566
   },
   {
     "name": "Amethyst",
@@ -166,7 +184,13 @@
         "copper",
         "75"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Amethyst Gemspark Block",
@@ -184,7 +208,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 262
   },
   {
     "name": "Amethyst Stone Block",
@@ -203,7 +228,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 67
   },
   {
     "name": "Ancient Blue Brick",
@@ -221,7 +247,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 677
   },
   {
     "name": "Ancient Cobalt Brick",
@@ -239,7 +266,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 685
   },
   {
     "name": "Ancient Copper Brick",
@@ -257,7 +285,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 682
   },
   {
     "name": "Ancient Gold Brick",
@@ -275,7 +304,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 680
   },
   {
     "name": "Ancient Green Brick",
@@ -293,7 +323,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 678
   },
   {
     "name": "Ancient Hellstone Brick",
@@ -311,7 +342,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 684
   },
   {
     "name": "Ancient Mythril Brick",
@@ -329,7 +361,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 686
   },
   {
     "name": "Ancient Obsidian Brick",
@@ -347,7 +380,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 683
   },
   {
     "name": "Ancient Pink Brick",
@@ -365,7 +399,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 679
   },
   {
     "name": "Ancient Silver Brick",
@@ -383,7 +418,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 681
   },
   {
     "name": "Aquarium Block",
@@ -401,7 +437,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 748
   },
   {
     "name": "Argon Moss Brick",
@@ -419,7 +456,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 540
   },
   {
     "name": "Ash Block",
@@ -437,7 +475,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 57
   },
   {
     "name": "Ash Wood",
@@ -455,7 +494,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 635
   },
   {
     "name": "Astra Brick",
@@ -473,7 +513,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 671
   },
   {
     "name": "Bamboo",
@@ -492,7 +533,8 @@
         "copper",
         "20"
       ]
-    }
+    },
+    "id": 562
   },
   {
     "name": "Barrel",
@@ -511,7 +553,13 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 21,
+    "framed": true,
+    "uv": [
+      180,
+      0
+    ]
   },
   {
     "name": "Blue Brick",
@@ -529,7 +577,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 41
   },
   {
     "name": "Blue Starry Block",
@@ -547,7 +596,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 508
   },
   {
     "name": "Book",
@@ -566,7 +616,13 @@
         "silver",
         "3"
       ]
-    }
+    },
+    "id": 50,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Boreal Wood",
@@ -584,7 +640,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 321
   },
   {
     "name": "Bottle",
@@ -603,7 +660,13 @@
         "copper",
         "4"
       ]
-    }
+    },
+    "id": 13,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Boulder",
@@ -621,7 +684,13 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 138,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Boulder Block",
@@ -639,7 +708,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 749
   },
   {
     "name": "Bowl",
@@ -658,7 +728,13 @@
         "copper",
         "4"
       ]
-    }
+    },
+    "id": 103,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Brown Pressure Plate",
@@ -677,7 +753,13 @@
         "silver",
         "10"
       ]
-    }
+    },
+    "id": 135,
+    "framed": true,
+    "uv": [
+      0,
+      54
+    ]
   },
   {
     "name": "Bubblegum Block",
@@ -695,7 +777,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 249
   },
   {
     "name": "Cactus",
@@ -714,7 +797,8 @@
         "copper",
         "2"
       ]
-    }
+    },
+    "id": 188
   },
   {
     "name": "Candy Cane Block",
@@ -732,7 +816,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 145
   },
   {
     "name": "Chain",
@@ -751,7 +836,8 @@
         "copper",
         "40"
       ]
-    }
+    },
+    "id": 214
   },
   {
     "name": "Chlorophyte Bar",
@@ -770,7 +856,13 @@
         "silver",
         "90"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      306,
+      0
+    ]
   },
   {
     "name": "Chlorophyte Brick",
@@ -788,7 +880,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 346
   },
   {
     "name": "Chlorophyte Ore",
@@ -807,7 +900,8 @@
         "silver",
         "15"
       ]
-    }
+    },
+    "id": 211
   },
   {
     "name": "Clay Block",
@@ -825,7 +919,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 40
   },
   {
     "name": "Cloud",
@@ -843,7 +938,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 189
   },
   {
     "name": "Cobalt Bar",
@@ -862,7 +958,13 @@
         "silver",
         "21"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      198,
+      0
+    ]
   },
   {
     "name": "Cobalt Brick",
@@ -880,7 +982,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 121
   },
   {
     "name": "Cobalt Ore",
@@ -899,7 +1002,8 @@
         "silver",
         "7"
       ]
-    }
+    },
+    "id": 107
   },
   {
     "name": "Cobweb",
@@ -917,7 +1021,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 51
   },
   {
     "name": "Cog",
@@ -938,7 +1043,8 @@
         "copper",
         "40"
       ]
-    }
+    },
+    "id": 272
   },
   {
     "name": "Confetti Block",
@@ -956,7 +1062,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 328
   },
   {
     "name": "Conveyor Belt (Clockwise)",
@@ -975,7 +1082,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 421
   },
   {
     "name": "Conveyor Belt (Counter Clockwise)",
@@ -994,7 +1102,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 422
   },
   {
     "name": "Copper Bar",
@@ -1015,7 +1124,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Copper Brick",
@@ -1033,7 +1148,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 47
   },
   {
     "name": "Copper Ore",
@@ -1052,7 +1168,8 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 7
   },
   {
     "name": "Copper Plating",
@@ -1070,7 +1187,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 284
   },
   {
     "name": "Coral",
@@ -1089,7 +1207,13 @@
         "silver",
         "2"
       ]
-    }
+    },
+    "id": 81,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Cosmic Ember Brick",
@@ -1107,7 +1231,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 672
   },
   {
     "name": "Crimsandstone Block",
@@ -1125,7 +1250,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 401
   },
   {
     "name": "Crimstone Block",
@@ -1143,7 +1269,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 203
   },
   {
     "name": "Crimstone Brick",
@@ -1161,7 +1288,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 478
   },
   {
     "name": "Crimtane Bar",
@@ -1180,7 +1308,13 @@
         "silver",
         "39"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      342,
+      0
+    ]
   },
   {
     "name": "Crimtane Brick",
@@ -1198,7 +1332,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 347
   },
   {
     "name": "Crimtane Ore",
@@ -1217,7 +1352,8 @@
         "silver",
         "13"
       ]
-    }
+    },
+    "id": 204
   },
   {
     "name": "Crispy Honey Block",
@@ -1235,7 +1371,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 230
   },
   {
     "name": "Cryocore Brick",
@@ -1253,7 +1390,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 673
   },
   {
     "name": "Crystal Block",
@@ -1271,7 +1409,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 385
   },
   {
     "name": "Dark Celestial Brick",
@@ -1289,7 +1428,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 670
   },
   {
     "name": "Dart Trap",
@@ -1308,7 +1448,13 @@
         "silver",
         "20"
       ]
-    }
+    },
+    "id": 137,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Decorative Cobweb",
@@ -1326,7 +1472,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 697
   },
   {
     "name": "Demonite Bar",
@@ -1345,7 +1492,13 @@
         "silver",
         "30"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      144,
+      0
+    ]
   },
   {
     "name": "Demonite Brick",
@@ -1363,7 +1516,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 140
   },
   {
     "name": "Demonite Ore",
@@ -1382,7 +1536,8 @@
         "silver",
         "10"
       ]
-    }
+    },
+    "id": 22
   },
   {
     "name": "Desert Fossil",
@@ -1400,7 +1555,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 404
   },
   {
     "name": "Diamond",
@@ -1419,7 +1575,13 @@
         "silver",
         "30"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      90,
+      0
+    ]
   },
   {
     "name": "Diamond Gemspark Block",
@@ -1437,7 +1599,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 267
   },
   {
     "name": "Diamond Stone Block",
@@ -1456,7 +1619,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 68
   },
   {
     "name": "Dirt Block",
@@ -1474,7 +1638,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 0
   },
   {
     "name": "Dungeon Shelf",
@@ -1492,7 +1657,13 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 19,
+    "framed": true,
+    "uv": [
+      0,
+      216
+    ]
   },
   {
     "name": "Dynasty Wood",
@@ -1511,7 +1682,8 @@
         "copper",
         "10"
       ]
-    }
+    },
+    "id": 311
   },
   {
     "name": "Easter Block",
@@ -1530,7 +1702,8 @@
         "copper",
         "40"
       ]
-    }
+    },
+    "id": 736
   },
   {
     "name": "Ebonsandstone Block",
@@ -1548,7 +1721,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 400
   },
   {
     "name": "Ebonstone Block",
@@ -1566,7 +1740,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 25
   },
   {
     "name": "Ebonstone Brick",
@@ -1584,7 +1759,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 152
   },
   {
     "name": "Ebonwood",
@@ -1602,7 +1778,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 157
   },
   {
     "name": "Emerald",
@@ -1621,7 +1798,13 @@
         "silver",
         "15"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      54,
+      0
+    ]
   },
   {
     "name": "Emerald Gemspark Block",
@@ -1639,7 +1822,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 265
   },
   {
     "name": "Emerald Stone Block",
@@ -1658,7 +1842,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 65
   },
   {
     "name": "Faeling",
@@ -1679,7 +1864,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 660,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Fallen Star Block",
@@ -1697,7 +1888,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 722
   },
   {
     "name": "Feywood",
@@ -1715,7 +1907,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 734
   },
   {
     "name": "Flesh Block",
@@ -1733,7 +1926,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 195
   },
   {
     "name": "Flinx Fur Block",
@@ -1751,7 +1945,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 738
   },
   {
     "name": "Forbidden Block",
@@ -1769,7 +1964,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 747
   },
   {
     "name": "Glass",
@@ -1787,7 +1983,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 54
   },
   {
     "name": "Glowing Mushroom",
@@ -1806,7 +2003,8 @@
         "copper",
         "10"
       ]
-    }
+    },
+    "id": 190
   },
   {
     "name": "Gold Bar",
@@ -1825,7 +2023,13 @@
         "silver",
         "12"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      108,
+      0
+    ]
   },
   {
     "name": "Gold Brick",
@@ -1843,7 +2047,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 45
   },
   {
     "name": "Gold Ore",
@@ -1862,7 +2067,8 @@
         "silver",
         "3"
       ]
-    }
+    },
+    "id": 8
   },
   {
     "name": "Gold Starry Block",
@@ -1880,7 +2086,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 507
   },
   {
     "name": "Gothic Brick",
@@ -1898,7 +2105,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 737
   },
   {
     "name": "Granite Block",
@@ -1916,7 +2124,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 368
   },
   {
     "name": "Gray Brick",
@@ -1934,7 +2143,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 38
   },
   {
     "name": "Gray Stucco",
@@ -1952,7 +2162,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 156
   },
   {
     "name": "Grebe",
@@ -1973,7 +2184,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 553,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Green Brick",
@@ -1991,7 +2208,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 43
   },
   {
     "name": "Green Candy Cane Block",
@@ -2009,7 +2227,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 146
   },
   {
     "name": "Green Stucco",
@@ -2027,7 +2246,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 155
   },
   {
     "name": "Hallowed Bar",
@@ -2046,7 +2266,13 @@
         "silver",
         "40"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      324,
+      0
+    ]
   },
   {
     "name": "Hallowed Brick",
@@ -2064,7 +2290,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 735
   },
   {
     "name": "Hardened Crimsand Block",
@@ -2082,7 +2309,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 399
   },
   {
     "name": "Hardened Ebonsand Block",
@@ -2100,7 +2328,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 398
   },
   {
     "name": "Hardened Pearlsand Block",
@@ -2118,7 +2347,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 402
   },
   {
     "name": "Hardened Sand Block",
@@ -2136,7 +2366,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 397
   },
   {
     "name": "Harpy Block",
@@ -2154,7 +2385,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 742
   },
   {
     "name": "Hay",
@@ -2172,7 +2404,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 252
   },
   {
     "name": "Heavenforge Brick",
@@ -2190,7 +2423,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 676
   },
   {
     "name": "Helium Moss",
@@ -2208,7 +2442,13 @@
         "Blue",
         "-"
       ]
-    }
+    },
+    "id": 184,
+    "framed": true,
+    "uv": [
+      220,
+      0
+    ]
   },
   {
     "name": "Helium Moss Brick",
@@ -2226,7 +2466,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 628
   },
   {
     "name": "Hellstone",
@@ -2247,7 +2488,8 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 58
   },
   {
     "name": "Hellstone Bar",
@@ -2266,7 +2508,13 @@
         "silver",
         "40"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      180,
+      0
+    ]
   },
   {
     "name": "Hellstone Brick",
@@ -2284,7 +2532,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 76
   },
   {
     "name": "Honey Block",
@@ -2302,7 +2551,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 229
   },
   {
     "name": "Honeyfall Block",
@@ -2320,7 +2570,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 345
   },
   {
     "name": "Ice Block",
@@ -2338,7 +2589,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 161
   },
   {
     "name": "Ice Brick",
@@ -2356,7 +2608,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 206
   },
   {
     "name": "Iridescent Brick",
@@ -2374,7 +2627,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 119
   },
   {
     "name": "Iron Bar",
@@ -2393,7 +2647,13 @@
         "silver",
         "3"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      36,
+      0
+    ]
   },
   {
     "name": "Iron Brick",
@@ -2411,7 +2671,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 472
   },
   {
     "name": "Iron Ore",
@@ -2430,7 +2691,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 6
   },
   {
     "name": "Jellyfish Block",
@@ -2449,7 +2711,8 @@
         "copper",
         "40"
       ]
-    }
+    },
+    "id": 739
   },
   {
     "name": "Krypton Moss Brick",
@@ -2467,7 +2730,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 535
   },
   {
     "name": "Large Bamboo",
@@ -2486,7 +2750,8 @@
         "copper",
         "20"
       ]
-    }
+    },
+    "id": 563
   },
   {
     "name": "Lava Moss Brick",
@@ -2504,7 +2769,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 517
   },
   {
     "name": "Lavafall Block",
@@ -2522,7 +2788,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 327
   },
   {
     "name": "Lead Bar",
@@ -2543,7 +2810,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      54,
+      0
+    ]
   },
   {
     "name": "Lead Brick",
@@ -2561,7 +2834,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 473
   },
   {
     "name": "Lead Ore",
@@ -2582,7 +2856,8 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 167
   },
   {
     "name": "Lesion Block",
@@ -2600,7 +2875,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 474
   },
   {
     "name": "Librarian Block",
@@ -2618,7 +2894,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 744
   },
   {
     "name": "Lightning Whelk Shell",
@@ -2637,7 +2914,13 @@
         "silver",
         "20"
       ]
-    }
+    },
+    "id": 324,
+    "framed": true,
+    "uv": [
+      0,
+      44
+    ]
   },
   {
     "name": "Lihzahrd Brick",
@@ -2655,7 +2938,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 226
   },
   {
     "name": "Living Fire Block",
@@ -2673,7 +2957,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 336
   },
   {
     "name": "Luminite",
@@ -2692,7 +2977,8 @@
         "silver",
         "30"
       ]
-    }
+    },
+    "id": 408
   },
   {
     "name": "Luminite Bar",
@@ -2713,7 +2999,13 @@
         "silver",
         "20"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      396,
+      0
+    ]
   },
   {
     "name": "Luminite Brick",
@@ -2731,7 +3023,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 409
   },
   {
     "name": "Lunar Rust Brick",
@@ -2749,7 +3042,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 669
   },
   {
     "name": "Marble Block",
@@ -2767,7 +3061,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 367
   },
   {
     "name": "Martian Conduit Plating",
@@ -2785,7 +3080,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 350
   },
   {
     "name": "Mercury Brick",
@@ -2803,7 +3099,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 674
   },
   {
     "name": "Meteorite",
@@ -2822,7 +3119,8 @@
         "silver",
         "2"
       ]
-    }
+    },
+    "id": 37
   },
   {
     "name": "Meteorite Bar",
@@ -2841,7 +3139,13 @@
         "silver",
         "14"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      162,
+      0
+    ]
   },
   {
     "name": "Meteorite Brick",
@@ -2859,7 +3163,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 370
   },
   {
     "name": "Midnight Confetti Block",
@@ -2877,7 +3182,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 329
   },
   {
     "name": "Moonplate Block",
@@ -2895,7 +3201,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 743
   },
   {
     "name": "Mud Block",
@@ -2913,7 +3220,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 59
   },
   {
     "name": "Mudstone Brick",
@@ -2931,7 +3239,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 120
   },
   {
     "name": "Mug",
@@ -2950,7 +3259,13 @@
         "copper",
         "4"
       ]
-    }
+    },
+    "id": 13,
+    "framed": true,
+    "uv": [
+      72,
+      0
+    ]
   },
   {
     "name": "Mythril Bar",
@@ -2969,7 +3284,13 @@
         "silver",
         "44"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      234,
+      0
+    ]
   },
   {
     "name": "Mythril Brick",
@@ -2987,7 +3308,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 122
   },
   {
     "name": "Mythril Ore",
@@ -3006,7 +3328,8 @@
         "silver",
         "11"
       ]
-    }
+    },
+    "id": 108
   },
   {
     "name": "Nebula Brick",
@@ -3024,7 +3347,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 502
   },
   {
     "name": "Neon Moss Brick",
@@ -3042,7 +3366,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 626
   },
   {
     "name": "Obsidian",
@@ -3060,7 +3385,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 56
   },
   {
     "name": "Obsidian Brick",
@@ -3078,7 +3404,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 75
   },
   {
     "name": "Office Block",
@@ -3096,7 +3423,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 746
   },
   {
     "name": "Orange Bloodroot",
@@ -3115,7 +3443,13 @@
         "silver",
         "20"
       ]
-    }
+    },
+    "id": 227,
+    "framed": true,
+    "uv": [
+      238,
+      0
+    ]
   },
   {
     "name": "Orichalcum Bar",
@@ -3134,7 +3468,13 @@
         "silver",
         "52"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      252,
+      0
+    ]
   },
   {
     "name": "Orichalcum Ore",
@@ -3153,7 +3493,8 @@
         "silver",
         "13"
       ]
-    }
+    },
+    "id": 222
   },
   {
     "name": "Palladium Bar",
@@ -3172,7 +3513,13 @@
         "silver",
         "27"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      216,
+      0
+    ]
   },
   {
     "name": "Palladium Column",
@@ -3190,7 +3537,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 248
   },
   {
     "name": "Palladium Ore",
@@ -3209,7 +3557,8 @@
         "silver",
         "9"
       ]
-    }
+    },
+    "id": 221
   },
   {
     "name": "Palm Wood",
@@ -3227,7 +3576,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 322
   },
   {
     "name": "Pearlsandstone Block",
@@ -3245,7 +3595,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 403
   },
   {
     "name": "Pearlstone Block",
@@ -3263,7 +3614,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 117
   },
   {
     "name": "Pearlstone Brick",
@@ -3281,7 +3633,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 118
   },
   {
     "name": "Pearlwood",
@@ -3299,7 +3652,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 159
   },
   {
     "name": "Pine Tree Block",
@@ -3317,7 +3671,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 170
   },
   {
     "name": "Pine Wood",
@@ -3335,7 +3690,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 741
   },
   {
     "name": "Pink Brick",
@@ -3353,7 +3709,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 44
   },
   {
     "name": "Pink Ice Block",
@@ -3371,7 +3728,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 164
   },
   {
     "name": "Platinum Bar",
@@ -3390,7 +3748,13 @@
         "silver",
         "18"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      126,
+      0
+    ]
   },
   {
     "name": "Platinum Brick",
@@ -3408,7 +3772,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 177
   },
   {
     "name": "Platinum Ore",
@@ -3429,7 +3794,8 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 169
   },
   {
     "name": "Poo",
@@ -3447,7 +3813,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 666
   },
   {
     "name": "Pumpkin",
@@ -3466,7 +3833,8 @@
         "copper",
         "25"
       ]
-    }
+    },
+    "id": 251
   },
   {
     "name": "Pupfish",
@@ -3487,7 +3855,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 543,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Purple Ice Block",
@@ -3505,7 +3879,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 163
   },
   {
     "name": "Rainbow Brick",
@@ -3523,7 +3898,8 @@
         "Blue",
         "-"
       ]
-    }
+    },
+    "id": 160
   },
   {
     "name": "Rainbow Torch",
@@ -3542,7 +3918,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 4,
+    "framed": true,
+    "uv": [
+      0,
+      308
+    ]
   },
   {
     "name": "Red Brick",
@@ -3560,7 +3942,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 39
   },
   {
     "name": "Red Ice Block",
@@ -3578,7 +3961,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 200
   },
   {
     "name": "Red Stucco",
@@ -3596,7 +3980,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 153
   },
   {
     "name": "Reef Block",
@@ -3615,7 +4000,8 @@
         "copper",
         "20"
       ]
-    }
+    },
+    "id": 641
   },
   {
     "name": "Rich Mahogany",
@@ -3633,7 +4019,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 158
   },
   {
     "name": "Ruby",
@@ -3654,7 +4041,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      72,
+      0
+    ]
   },
   {
     "name": "Ruby Gemspark Block",
@@ -3672,7 +4065,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 266
   },
   {
     "name": "Ruby Stone Block",
@@ -3691,7 +4085,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 64
   },
   {
     "name": "Sandfall Block",
@@ -3710,7 +4105,8 @@
         "copper",
         "1"
       ]
-    }
+    },
+    "id": 458
   },
   {
     "name": "Sandstone Block",
@@ -3728,7 +4124,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 396
   },
   {
     "name": "Sandstone Brick",
@@ -3746,7 +4143,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 151
   },
   {
     "name": "Sapphire",
@@ -3767,7 +4165,13 @@
         "copper",
         "25"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      36,
+      0
+    ]
   },
   {
     "name": "Sapphire Gemspark Block",
@@ -3785,7 +4189,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 264
   },
   {
     "name": "Sapphire Stone Block",
@@ -3804,7 +4209,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 63
   },
   {
     "name": "Seashell",
@@ -3823,7 +4229,13 @@
         "silver",
         "5"
       ]
-    }
+    },
+    "id": 324,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Shadewood",
@@ -3841,7 +4253,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 208
   },
   {
     "name": "Sharp Spike Block",
@@ -3860,7 +4273,8 @@
         "-",
         "Showing all 526 blocks"
       ]
-    }
+    },
+    "id": 750
   },
   {
     "name": "Shimmerfall Block",
@@ -3878,7 +4292,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 708
   },
   {
     "name": "Shroomite Bar",
@@ -3897,7 +4312,13 @@
         "gold",
         "1"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      360,
+      0
+    ]
   },
   {
     "name": "Shroomite Plating",
@@ -3915,7 +4336,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 348
   },
   {
     "name": "Sign",
@@ -3933,7 +4355,13 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 55,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Silt Block",
@@ -3951,7 +4379,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 123
   },
   {
     "name": "Silver Bar",
@@ -3970,7 +4399,13 @@
         "silver",
         "6"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      72,
+      0
+    ]
   },
   {
     "name": "Silver Brick",
@@ -3988,7 +4423,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 46
   },
   {
     "name": "Silver Ore",
@@ -4009,7 +4445,8 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 9
   },
   {
     "name": "Slime Block",
@@ -4027,7 +4464,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 193
   },
   {
     "name": "Smooth Granite Block",
@@ -4045,7 +4483,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 369
   },
   {
     "name": "Smooth Marble Block",
@@ -4063,7 +4502,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 357
   },
   {
     "name": "Smooth Sandstone",
@@ -4081,7 +4521,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 479
   },
   {
     "name": "Snow Block",
@@ -4099,7 +4540,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 147
   },
   {
     "name": "Snow Brick",
@@ -4117,7 +4559,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 148
   },
   {
     "name": "Snowfall Block",
@@ -4135,7 +4578,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 459
   },
   {
     "name": "Solar Brick",
@@ -4153,7 +4597,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 500
   },
   {
     "name": "Spectre Bar",
@@ -4172,7 +4617,13 @@
         "gold",
         "1"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      378,
+      0
+    ]
   },
   {
     "name": "Spider Nest Block",
@@ -4190,7 +4641,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 498
   },
   {
     "name": "Spike",
@@ -4208,7 +4660,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 48
   },
   {
     "name": "Spike Block",
@@ -4226,7 +4679,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 745
   },
   {
     "name": "Spooky Wood",
@@ -4244,7 +4698,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 253
   },
   {
     "name": "Star Royale Brick",
@@ -4262,7 +4717,8 @@
         "Cyan",
         "-"
       ]
-    }
+    },
+    "id": 675
   },
   {
     "name": "Stardust Brick",
@@ -4280,7 +4736,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 503
   },
   {
     "name": "Starfish",
@@ -4299,7 +4756,13 @@
         "silver",
         "10"
       ]
-    }
+    },
+    "id": 324,
+    "framed": true,
+    "uv": [
+      0,
+      22
+    ]
   },
   {
     "name": "Stone Block",
@@ -4317,7 +4780,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 1
   },
   {
     "name": "Stone Slab",
@@ -4335,7 +4799,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 273
   },
   {
     "name": "Sturdy Fossil",
@@ -4353,7 +4818,8 @@
         "Blue",
         "-"
       ]
-    }
+    },
+    "id": 407
   },
   {
     "name": "Sunplate Block",
@@ -4371,7 +4837,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 202
   },
   {
     "name": "Teal Mushroom",
@@ -4390,7 +4857,13 @@
         "silver",
         "20"
       ]
-    }
+    },
+    "id": 227,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Tin Bar",
@@ -4411,7 +4884,13 @@
         "copper",
         "25"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      18,
+      0
+    ]
   },
   {
     "name": "Tin Brick",
@@ -4429,7 +4908,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 175
   },
   {
     "name": "Tin Ore",
@@ -4448,7 +4928,8 @@
         "copper",
         "75"
       ]
-    }
+    },
+    "id": 166
   },
   {
     "name": "Tin Plating",
@@ -4466,7 +4947,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 325
   },
   {
     "name": "Titanium Bar",
@@ -4485,7 +4967,13 @@
         "silver",
         "68"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      288,
+      0
+    ]
   },
   {
     "name": "Titanium Ore",
@@ -4504,7 +4992,8 @@
         "silver",
         "17"
       ]
-    }
+    },
+    "id": 223
   },
   {
     "name": "Titanstone Block",
@@ -4522,7 +5011,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 250
   },
   {
     "name": "Toilet",
@@ -4541,7 +5031,13 @@
         "copper",
         "30"
       ]
-    }
+    },
+    "id": 15,
+    "framed": true,
+    "uv": [
+      0,
+      40
+    ]
   },
   {
     "name": "Topaz",
@@ -4562,7 +5058,13 @@
         "copper",
         "50"
       ]
-    }
+    },
+    "id": 178,
+    "framed": true,
+    "uv": [
+      18,
+      0
+    ]
   },
   {
     "name": "Topaz Gemspark Block",
@@ -4580,7 +5082,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 263
   },
   {
     "name": "Topaz Stone Block",
@@ -4599,7 +5102,8 @@
         "silver",
         "1"
       ]
-    }
+    },
+    "id": 66
   },
   {
     "name": "Torch",
@@ -4618,7 +5122,13 @@
         "copper",
         "10"
       ]
-    }
+    },
+    "id": 4,
+    "framed": true,
+    "uv": [
+      0,
+      0
+    ]
   },
   {
     "name": "Tungsten Bar",
@@ -4637,7 +5147,13 @@
         "silver",
         "9"
       ]
-    }
+    },
+    "id": 239,
+    "framed": true,
+    "uv": [
+      90,
+      0
+    ]
   },
   {
     "name": "Tungsten Brick",
@@ -4655,7 +5171,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 176
   },
   {
     "name": "Tungsten Ore",
@@ -4676,7 +5193,8 @@
         "copper",
         "25"
       ]
-    }
+    },
+    "id": 168
   },
   {
     "name": "Vortex Brick",
@@ -4694,7 +5212,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 501
   },
   {
     "name": "Waterfall Block",
@@ -4712,7 +5231,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 326
   },
   {
     "name": "Wood",
@@ -4730,7 +5250,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 30
   },
   {
     "name": "Xenon Moss Brick",
@@ -4748,7 +5269,8 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 537
   },
   {
     "name": "Yellow Stucco",
@@ -4766,6 +5288,7 @@
         "White",
         "-"
       ]
-    }
+    },
+    "id": 154
   }
 ]
